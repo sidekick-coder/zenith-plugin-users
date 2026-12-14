@@ -1,0 +1,24 @@
+@import "@sidekick-coder/zenith-kit/styles.css";
+
+@import "tailwindcss" source(none);
+@import "@sidekick-coder/zenith-kit/theme.css";
+
+@source "../components";
+@source "../client";
+@source "../pages";
+@source "../layouts";
+@source "../composables";
+
+/* @source "../../../node_modules/@sidekick-coder/zenith-kit/dist"; */
+/* @source "../../../node_modules/@sidekick-coder/zenith-kit/dist/client"; */
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    button {
+        @apply cursor-pointer;
+    }
+}
+
