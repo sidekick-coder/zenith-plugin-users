@@ -66,6 +66,7 @@ export default defineConfigWithVueTs(
             'vue/no-mutating-props': 'off',
             'vue/no-ref-as-operand': 'off',
             '@typescript-eslint/no-empty-object-type': 'off',
+            '@typescript-eslint/no-unsafe-declaration-merging': 'off',
         },
     },
     {

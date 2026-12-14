@@ -1,26 +1,47 @@
-import { DatabaseRepository2 } from '@sidekick-coder/zenith-kit/server'
+import { DatabaseRepository2, hasher } from '@sidekick-coder/zenith-kit/server'
 import { validator } from '@sidekick-coder/zenith-kit/shared'
 import type { UserSchema } from '#shared/schemas/userSchema.ts'
+import User from '#shared/entities/User.ts'
 
 export interface UserRepositoryQueryOptions {
     id?: number | number[]
     search?: string
     email?: string
     username?: string
-    show_deleted?: boolean
+    deleted?: boolean | null
 }
 
 export default class UserRepository extends DatabaseRepository2<
     'users__records',
     'id',
     UserRepositoryQueryOptions,
-    UserSchema
+    User
 > {
     public autoCreatedAt = true
     public autoUpdatedAt = true
 
     constructor(db: UserRepository['db']) {
         super(db, 'users__records', 'id')
+    }
+
+    public serialize(row: UserSchema) {
+        return new User(row)
+    }
+
+    protected async beforeCreate(data: Partial<UserSchema>) {
+        if (data.password) {
+            data.password = await hasher.hash(data.password)
+        }
+
+        return data
+    }
+
+    protected async beforeUpdate(data: Partial<UserSchema>) {
+        if (data.password) {
+            data.password = await hasher.hash(data.password)
+        }
+
+        return data
     }
 
     public query(payload: UserRepositoryQueryOptions = {}) {
@@ -30,11 +51,15 @@ export default class UserRepository extends DatabaseRepository2<
             search: v.optional(v.string()),
             email: v.optional(v.string()),
             username: v.optional(v.string()),
-            show_deleted: v.optional(v.boolean()),
+            deleted: v.optional(v.nullish(v.boolean()), false),
         }))
 
-        if (!options.show_deleted) {
+        if (options.deleted === false) {
             qb = qb.where('deleted_at', 'is', null)
+        }
+
+        if (options.deleted === true) {
+            qb = qb.where('deleted_at', 'is not', null)
         }
 
         if (options.search) {
