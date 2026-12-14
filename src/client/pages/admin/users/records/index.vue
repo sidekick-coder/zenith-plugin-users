@@ -156,11 +156,15 @@ onMounted(load)
                     <Icon name="Eye" />
                 </ZBtn>
                 <DialogForm
-                    :fields="fields"
                     :title="$t('Edit user')"
                     :description="$t('Update user')"
                     :values="row"
                     :handle="(data) => update(row.id, data)"
+                    :fields="{
+                        name: fields.name,
+                        username: fields.username,
+                        email: fields.email,
+                    }"
                 >
                     <Button
                         variant="ghost"
