@@ -10,7 +10,8 @@
         "build:server": "tsdown",
         "build:expose": "node bin/build-expose.ts",
         "build:client-node": "vite build --config vite.config.node.ts",
-        "build:client-browser": "vite build --config vite.config.browser.ts"
+        "build:client-browser": "vite build --config vite.config.browser.ts",
+        "typecheck:server": "tsc -p tsconfig.server.json --noEmit"
     },
     "files": [
         "dist/expose-server",
@@ -53,6 +54,7 @@
         "npm-run-all": "^4.1.5",
         "tsdown": "^0.23.8",
         "typescript-eslint": "^8.74.0",
-        "vite": "^8.4.1"
+        "vite": "^8.4.1",
+        "vite-plugin-dts": "^5.1.2"
     }
 }
