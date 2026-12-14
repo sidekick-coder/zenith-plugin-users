@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { defineColumns, defineFormFields, fetcher } from '@sidekick-coder/zenith-kit/client'
-import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, ZAlertButton as AlertButton, ZButton as Button } from '@sidekick-coder/zenith-kit/components'
+import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, ZAlertButton as AlertButton, ZButton as Button, ZBtn } from '@sidekick-coder/zenith-kit/components'
 import type { UserSchema } from '#shared/schemas/userSchema.ts'
 
 const items = ref<UserSchema[]>([])
@@ -141,6 +141,13 @@ onMounted(load)
     >
         <template #row-actions="{ row }">
             <div class="flex items-center justify-end gap-2">
+                <ZBtn
+                    variant="ghost"
+                    size="icon"
+                    :to="`/admin/users/records/${row.id}`"
+                >
+                    <Icon name="Eye" />
+                </ZBtn>
                 <DialogForm
                     :fields="fields"
                     :title="$t('Edit user')"
