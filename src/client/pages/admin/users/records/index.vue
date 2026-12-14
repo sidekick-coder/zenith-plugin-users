@@ -2,7 +2,8 @@
 import { onMounted, ref } from 'vue'
 import { defineColumns, defineFormFields, fetcher } from '@sidekick-coder/zenith-kit/client'
 import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, ZAlertButton as AlertButton, ZButton as Button, ZBtn } from '@sidekick-coder/zenith-kit/components'
-import type { UserSchema } from '#shared/schemas/userSchema.ts'
+import { userSchema } from '#shared/schemas/userSchema.ts'
+import type { UserCreateSchema, UserSchema } from '#shared/schemas/userSchema.ts'
 
 const items = ref<UserSchema[]>([])
 const total = ref(0)
@@ -25,6 +26,11 @@ const fields = defineFormFields({
     password: {
         component: 'text-field',
         label: $t('Password'),
+        type: 'password',
+    },
+    password_confirmation: {
+        component: 'text-field',
+        label: $t('Confirm password'),
         type: 'password',
     },
 })
@@ -69,10 +75,10 @@ async function load() {
     loading.value = false
 }
 
-async function create(data: Partial<UserSchema>) {
+async function create(data: UserCreateSchema) {
     const [error] = await fetcher.try('/api/users/records', {
         method: 'POST',
-        data 
+        data,
     })
 
     if (error) {
@@ -122,6 +128,7 @@ onMounted(load)
         </div>
         <DialogForm
             :fields="fields"
+            :schema="userSchema.create()"
             :title="$t('Add new user')"
             :description="$t('Create a user account')"
             :handle="create"

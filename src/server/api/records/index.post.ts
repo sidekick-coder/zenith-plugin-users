@@ -7,5 +7,10 @@ export default defineAuthHandler(async ({ acl, body }) => {
 
     acl.authorize('create', 'User', payload)
 
-    return repositories.users.create(payload)
+    return repositories.users.create({
+        name: payload.name,
+        username: payload.username,
+        email: payload.email,
+        password: payload.password,
+    })
 })
