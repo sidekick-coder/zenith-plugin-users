@@ -1,4 +1,5 @@
 import { defineMigration, logger, migrator } from '@sidekick-coder/zenith-kit/server'
+import { sql  } from 'kysely'
 import type { Kysely } from 'kysely'
 
 const table = 'users__records'
@@ -19,19 +20,36 @@ async function createTable(db: Kysely<any>) {
         .addIdColumn()
         .addColumn('name', 'varchar(255)')
         .addColumn('username', 'varchar(255)', col => col.notNull())
-        .addColumn('email', 'varchar(255)', col => col.notNull())
+        .addColumn('email', 'varchar(255)')
         .addColumn('password', 'text', col => col.notNull())
         .addColumn('created_at', 'timestamp', col => col.notNull())
         .addColumn('updated_at', 'timestamp', col => col.notNull())
         .addColumn('deleted_at', 'timestamp')
-        .addUniqueConstraint('users_username_deleted_at_unique', ['username', 'deleted_at'])
-        .addUniqueConstraint('users_email_deleted_at_unique', ['email', 'deleted_at'])
+        .execute()
+
+    await db.schema.createIndex('users_username_index')
+        .on(table)
+        .column('username')
+        .unique()
+        .where(sql.ref('deleted_at'), 'is', null)
+        .execute()
+
+    await db.schema.createIndex('users_email_index')
+        .on(table)
+        .column('email')
+        .unique()
+        .where(sql.ref('deleted_at'), 'is', null)
         .execute()
 }
 
 async function renameLegacyTable(db: Kysely<any>, target: string) {
     await db.schema.alterTable(target === table ? legacyTable : table)
         .renameTo(target)
+        .execute()
+
+    // make email nullable 
+    await db.schema.alterTable(target)
+        .alterColumn('email', col => col.dropNotNull())
         .execute()
 }
 
