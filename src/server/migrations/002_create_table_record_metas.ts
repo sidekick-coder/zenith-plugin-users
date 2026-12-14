@@ -1,7 +1,7 @@
 import { defineMigration, logger, migrator } from '@sidekick-coder/zenith-kit/server'
 import type { Kysely } from 'kysely'
 
-const table = 'record_metas'
+const table = 'users__record_metas'
 const legacyTable = 'user_metas'
 const legacyMigration = '2025_07_13_14_02_create_table_user_metas'
 

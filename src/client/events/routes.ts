@@ -23,7 +23,7 @@ function pages(files: Record<string, any>) {
 
 export default defineListener('router:registered', ({ router }) => {
     router.addSource({
-        files: pages(import.meta.glob('../pages/admin/**/*.vue', { eager: true, })),
+        files: pages(import.meta.glob('../pages/admin/**/*.vue', { eager: true })),
         strip: ['pages', 'admin'],
         prefix: '/admin',
         layout: 'admin',

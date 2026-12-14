@@ -4,8 +4,6 @@ import { fetcher, layout, toast, useRoute, useRouteQuery, useRouter } from '@sid
 import { Card, Tabs, TabsContent, TabsList, TabsTrigger } from '@sidekick-coder/zenith-kit/components'
 import type { UserSchema } from '#shared/schemas/userSchema.ts'
 import UserDetailsForm from '#client/components/UserDetailsForm.vue'
-import UserMetas from '#client/components/UserMetas.vue'
-import UserPasswordResetForm from '#client/components/UserPasswordResetForm.vue'
 
 const route = useRoute()
 const router = useRouter()
