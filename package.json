@@ -45,6 +45,7 @@
     },
     "devDependencies": {
         "@eslint/js": "^9.39.5",
+        "@sidekick-coder/zenith-plugin-authentication": "file:../zenith-plugin-authentication",
         "@tailwindcss/vite": "^4.3.5",
         "@types/lodash-es": "^4.17.12",
         "@vitejs/plugin-vue": "^6.1.1",
